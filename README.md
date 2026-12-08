@@ -9,10 +9,8 @@ Para el análisis se utilizó el conjunto de datos **IBM HR Analytics Employee A
 ## Acceso al Dashboard y Evidencia Visual
 
 * **Dashboard en vivo (Streamlit Community Cloud):** https://dashboard-rotacion-hr-jju8jkwjnszxnno6x4vxds.streamlit.app/
-
-<img width="1919" height="1079" alt="captura_dashboard" src="https://github.com/user-attachments/assets/514f4775-eba3-48c7-aa7c-e195513cf384" />
-<img width="1919" height="1079" alt="captura_dashboard1" src="https://github.com/user-attachments/assets/85535e1e-98f6-4867-8fd1-481121a09dda" />
-
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/92e85101-203f-4524-9518-0cc237be6161" />
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/b44234b9-a4fa-4a3e-8fb8-ae67e0117063" />
 
 ## Hallazgos principales del EDA:
 
