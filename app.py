@@ -10,12 +10,40 @@ from scipy import stats
 # -----------------------------------------------------------------------------
 st.set_page_config(
     page_title="Dashboard EDA - Rotación de Empleados (IBM HR)",
-    page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-sns.set_theme(style="whitegrid")
+sns.set_theme(
+    style="whitegrid",
+    rc={
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "grid.alpha": 0.4,
+        "axes.edgecolor": "#CCCCCC",
+    },
+)
+
+st.markdown(
+    """
+    <style>
+        .block-container {
+            padding-top: 2rem;
+            padding-bottom: 2.5rem;
+        }
+        div[data-testid="stMetric"] {
+            border: 1px solid rgba(128, 128, 128, 0.22);
+            border-radius: 6px;
+            padding: 12px 16px;
+            background-color: rgba(128, 128, 128, 0.03);
+        }
+        h1, h2, h3 {
+            letter-spacing: -0.01em;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 PALETA_ATTRITION = {"No": "#4C72B0", "Yes": "#DD8452"}
 
 
@@ -38,7 +66,7 @@ df = cargar_datos()
 # -----------------------------------------------------------------------------
 # 3. ENCABEZADO DEL DASHBOARD
 # -----------------------------------------------------------------------------
-st.title("📊 Análisis Exploratorio de la Rotación de Talento Humano")
+st.title("Análisis Exploratorio de la Rotación de Talento Humano")
 st.markdown(
     "**Dataset:** IBM HR Analytics Employee Attrition & Performance (1.470 empleados) | "
     "**Audiencia:** Dirección y Gestión Humana"
@@ -49,7 +77,7 @@ st.divider()
 # 4. SIDEBAR - FILTROS INTERACTIVOS
 # -----------------------------------------------------------------------------
 with st.sidebar:
-    st.header("🎛️ Filtros de Exploración")
+    st.header("Filtros de Exploración")
     st.caption("Ajusta los criterios para actualizar dinámicamente métricas, gráficos y pruebas.")
 
     # Filtro categórico 1: Departamento
@@ -97,7 +125,7 @@ if overtime_opcion != "Todos":
     df_filtrado = df_filtrado[df_filtrado["OverTime"] == overtime_opcion]
 
 if df_filtrado.empty:
-    st.warning("⚠️ No hay registros que coincidan con los filtros seleccionados. Amplía los rangos en el menú lateral.")
+    st.warning("No hay registros que coincidan con los filtros seleccionados. Amplía los rangos en el menú lateral.")
     st.stop()
 
 # -----------------------------------------------------------------------------
@@ -118,7 +146,7 @@ c3.metric("Ingreso medio (USD)", f"${media_ing:,.0f}")
 c4.metric("Desv. estándar ingreso", f"${std_ing:,.0f}" if pd.notna(std_ing) else "N/A")
 c5.metric("Edad promedio", f"{media_edad:.1f} años")
 
-with st.expander("📋 Ver tabla de datos filtrados", expanded=False):
+with st.expander("Ver tabla de datos filtrados", expanded=False):
     cols_vista = [
         "EmployeeNumber", "Department", "JobRole", "Age",
         "MonthlyIncome", "OverTime", "TotalWorkingYears", "YearsAtCompany", "Attrition"
