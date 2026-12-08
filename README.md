@@ -6,7 +6,7 @@ Este proyecto transforma el Análisis Exploratorio de Datos (EDA) desarrollado e
 
 Para el análisis se utilizó el conjunto de datos **IBM HR Analytics Employee Attrition & Performance** (`WA_Fn-UseC_-HR-Employee-Attrition.csv`), compuesto por **1.470 registros de empleados y 35 variables** demográficas, salariales, de cargo, antigüedad y condiciones laborales. Se seleccionó este dataset porque permite contrastar de forma clara el perfil de los colaboradores que abandonan la organización frente a quienes permanecen en ella, facilitando la identificación de focos de atención para la retención del talento.
 
-## 🚀 Acceso al Dashboard y Evidencia Visual
+## Acceso al Dashboard y Evidencia Visual
 
 * **Dashboard en vivo (Streamlit Community Cloud):** https://dashboard-rotacion-hr-jju8jkwjnszxnno6x4vxds.streamlit.app/
 
